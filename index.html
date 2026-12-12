@@ -1,0 +1,1129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>GeeNet website redesign</title>
+<meta name="claude:search" content="Redesigned marketing website for GeeNet, a connectivity and IT company in Harare. Scroll to see an animated network hero, a timeline that draws as you scroll, a dark project workflow, parallax cards, MikroTik and Ubiquiti training courses and a quote form. Navy and red, light panels with large thin type, like a modern product site.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@200;300;400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Layout concept: inset rounded panels on a cool grey ground, big thin display type, motion tied to scroll (reveal, drawn timeline, parallax). Dark panels for the workflow and the closing statement. */
+:root{
+  --paper:#E9EDF3;
+  --panel:#F5F7FA;
+  --white:#FFFFFF;
+  --ink:#0B1B3A;
+  --muted:#586884;
+  --line:#CBD3E0;
+  --navy:#0C1D38;
+  --navy2:#12284C;
+  --red:#C8102E;
+  --redlit:#FF4A60;
+  --onDark:#DCE4F2;
+  --font-d:'Manrope','Inter',system-ui,sans-serif;
+  --font-b:'Inter',system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-b);font-size:16px;line-height:1.55;padding-block:0 12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--paper)}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--font-d);text-wrap:balance}
+section,footer{scroll-margin-top:96px}
+.panel{border-radius:28px;background:rgba(245,247,250,.5);position:relative;overflow:hidden;margin-top:12px}
+.in-w{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 26px;border-radius:999px;font-weight:600;font-size:16px;border:0;cursor:pointer;font-family:var(--font-b);transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--redlit);outline-offset:3px}
+.btn.red{background:var(--red);color:#fff}
+.btn.ink{background:var(--ink);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.lite{background:#fff;color:var(--ink)}
+.btn.ghostl{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+
+/* site-wide particle network */
+#gnet{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block;opacity:.7}
+main,footer{position:relative;z-index:1}
+/* header */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;padding-top:10px}
+.bar-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 8px 8px 18px;background:rgba(245,247,250,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:999px;box-shadow:0 1px 0 rgba(11,27,58,.06),0 10px 30px -18px rgba(11,27,58,.4)}
+.logo{display:flex;align-items:center;gap:8px;font-family:var(--font-d);font-weight:800;font-size:25px;letter-spacing:-.03em}
+.logo b{color:var(--red);font-weight:800}
+.nav{display:flex;align-items:center;gap:30px;font-weight:500;font-size:15px}
+.nav a{opacity:.8}.nav a:hover{opacity:1}
+.bar .btn{height:44px;padding:0 22px}
+.progress{position:absolute;left:18px;right:18px;bottom:-1px;height:3px;border-radius:3px;overflow:hidden;background:transparent}
+.progress i{display:block;height:100%;width:100%;background:var(--red);transform-origin:left;transform:scaleX(0)}
+
+/* hero */
+.hero{min-height:clamp(560px,84vh,780px);display:flex;align-items:flex-end;background:#050B18;color:#fff}
+.hbg{position:absolute;inset:0;background-size:cover;background-repeat:no-repeat;opacity:0;transition:opacity 1.8s ease}
+.hbg.on{opacity:1}
+.hbg.b2{background-image:url(img/hero-cable.webp);background-position:70% center}
+.hbg.on{animation:kb 16s ease-out forwards}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07)}}
+#net{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,11,24,.88) 0%,rgba(5,11,24,.55) 45%,rgba(5,11,24,.1) 80%);pointer-events:none}
+.hero .in-w{position:relative;z-index:2;width:100%;padding-bottom:clamp(36px,6vw,72px);padding-top:120px}
+.hero h1{font-weight:300;font-size:clamp(46px,8.2vw,116px);line-height:.98;letter-spacing:-.045em}
+.hero .btn.ghost{color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
+.hero .btn.ghost:hover{background:#fff;color:var(--ink)}
+.hero h1 em{font-style:normal;font-weight:600;color:var(--redlit)}
+.ln{display:block;overflow:hidden;padding-bottom:.08em}
+.ln>span{display:block;transform:translateY(108%);animation:up 1s cubic-bezier(.2,.75,.1,1) forwards;animation-delay:calc(var(--i)*.13s + .2s)}
+/* typing effect */
+.typing .ln>span{animation:none;transform:none}
+.typing .ch{opacity:0}
+.typing .ch.on{opacity:1}
+.typing~.hero-sub{animation-delay:2.7s}
+.typing~.hero-cta{animation-delay:2.9s}
+.hero.seen .hero-sub,.hero.seen .hero-cta,.hero.seen .chip-row{animation:none;opacity:1}
+.hero.seen .ln>span{animation:none;transform:none}
+.cur{display:inline-block;position:relative;width:0;height:.82em;vertical-align:-.04em;animation:blink 1s steps(1) infinite}
+.cur::after{content:"";position:absolute;left:.04em;top:0;width:.055em;height:100%;background:var(--redlit)}
+@keyframes blink{50%{opacity:0}}
+@keyframes up{to{transform:none}}
+.hero-sub{margin-top:28px;max-width:520px;font-size:clamp(16px,1.6vw,19px);color:var(--onDark);opacity:0;animation:fade .9s .8s forwards}
+.hero-cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px;opacity:0;animation:fade .9s 1s forwards}
+@keyframes fade{to{opacity:1}}
+.chip-row{position:absolute;right:clamp(20px,4vw,56px);bottom:clamp(36px,6vw,72px);z-index:2;display:flex;flex-direction:column;gap:8px;align-items:flex-end;font-size:13px;color:var(--onDark);opacity:0;animation:fade .9s 1.2s forwards}
+.chip-row span{background:rgba(255,255,255,.12);border-radius:999px;padding:7px 14px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.1,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+
+/* problems + timeline */
+.intro{padding:clamp(48px,7vw,96px) 0 clamp(24px,4vw,40px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px)}
+.intro h2{font-weight:300;font-size:clamp(32px,4.4vw,58px);line-height:1.06;letter-spacing:-.035em}
+.intro h2 b{font-weight:600}
+.probs{display:flex;flex-direction:column}
+.prob{padding:18px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px 24px;align-items:baseline}
+.prob:last-child{border-bottom:1px solid var(--line)}
+.prob strong{font-family:var(--font-d);font-weight:600;font-size:20px;letter-spacing:-.02em;min-width:0}
+.prob span{color:var(--muted);font-size:15px}
+.tl{position:relative;padding:clamp(24px,4vw,40px) 0 clamp(48px,7vw,88px)}
+.tl-grid{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.tl-line,.tl-fill{position:absolute;top:47px;left:10%;right:10%;height:1px;background:var(--line);z-index:0}
+.tl-fill{background:var(--navy2);height:2px;margin-top:-.5px;transform-origin:left;transform:scaleX(var(--p,0))}
+.st{position:relative;z-index:1;text-align:center;display:flex;flex-direction:column;align-items:center}
+.st .lab{font-family:var(--font-d);font-weight:400;font-size:18px;line-height:28px;color:var(--muted);transition:color .4s}
+.st .nd{margin-top:12px;width:14px;height:14px;transform:rotate(45deg);background:var(--paper);border:2px solid #A9B5C9;transition:background .4s,border-color .4s,transform .4s}
+.st .con{width:1px;height:56px;background:var(--line);position:relative;margin-top:2px}
+.st .con::after{content:"";position:absolute;inset:0;background:var(--navy2);transform-origin:top;transform:scaleY(0);transition:transform .6s .1s ease}
+.card{width:100%;text-align:left;background:var(--white);border-radius:22px;padding:14px 14px 22px;display:flex;flex-direction:column;gap:10px;opacity:.35;transform:translateY(18px);transition:opacity .6s .25s,transform .7s .25s cubic-bezier(.2,.7,.1,1);flex:1}
+.card .art{height:118px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(160deg,#EEF2F8,#CBD5E5)}
+.card .art svg{width:48px;height:48px;stroke:var(--navy2)}
+.card .art{overflow:hidden}
+.card .art img{width:100%;height:100%;object-fit:cover;display:block}
+.card .art.logos{gap:18px;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#EEF2F8,#CBD5E5)}
+.card .art.logos img{width:auto;height:64px;object-fit:contain}
+.tcard .art{background:none!important}
+.tcard .art img{width:100%;height:100%;object-fit:cover;display:block;-webkit-mask-image:linear-gradient(transparent,#000 45%);mask-image:linear-gradient(transparent,#000 45%);opacity:.9}
+.about-art.photo{aspect-ratio:auto;background:var(--white);display:block}
+.about-art.photo img{display:block;width:100%;height:auto}
+.ava img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;border-radius:50%;display:block}
+.ava.pic{background:none;overflow:hidden}
+.card h3{font-weight:600;font-size:17px;letter-spacing:-.02em;padding:6px 6px 0}
+.card p{font-size:14px;color:var(--muted);padding:0 6px}
+.card a{margin:auto 6px 0;padding-top:6px;font-weight:600;font-size:14px;color:var(--red)}
+.st.on .lab{color:var(--ink)}
+.st.on .nd{background:var(--red);border-color:var(--red);transform:rotate(45deg) scale(1.15)}
+.st.on .con::after{transform:scaleY(1)}
+.st.on .card{opacity:1;transform:none}
+
+/* dark workflow */
+.dark{background:var(--navy);color:#fff}
+.wf{padding:clamp(48px,7vw,96px) 0}
+.wf h2{font-weight:300;font-size:clamp(34px,5vw,68px);line-height:1.02;letter-spacing:-.04em;max-width:760px}
+.wf h2 b{font-weight:600}
+.wf-head{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;border-bottom:1px solid #28406A;padding-bottom:clamp(24px,4vw,44px)}
+.wf-head p{max-width:300px;color:var(--onDark);font-size:15px}
+.wf-cols{display:grid;grid-template-columns:200px 1fr;margin-top:28px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#8EA0C2}
+.wf-cols span:last-child{padding-left:28px}
+.wf-row{display:grid;grid-template-columns:200px 1fr;border-top:1px solid #28406A}
+.wf-name{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-family:var(--font-d);font-size:21px;padding:28px 0}
+.pulse{width:1px;height:70px;background:#2F4A78;position:relative;overflow:hidden}
+.pulse::after{content:"";position:absolute;left:-1px;width:3px;height:22px;border-radius:3px;background:linear-gradient(transparent,var(--redlit));animation:drop 2.4s linear infinite;animation-delay:var(--d,0s)}
+@keyframes drop{from{top:-24px}to{top:70px}}
+.wf-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-left:1px solid #28406A}
+.opt{padding:26px 28px;display:flex;gap:18px;align-items:center;justify-content:space-between}
+.opt+.opt{border-left:1px solid #28406A}
+.opt small{display:block;font-size:13px;color:#8EA0C2;margin-bottom:6px}
+.opt strong{display:block;font-weight:600;font-size:16px;line-height:1.3;margin-bottom:6px}
+.opt span{font-size:14px;color:var(--onDark)}
+.opt i{flex:none;width:76px;height:76px;border-radius:18px;background:linear-gradient(150deg,#1E3A68,#0E2244);display:grid;place-items:center}
+.opt i svg{width:34px;height:34px;stroke:var(--redlit)}
+
+/* connected / parallax */
+.conn{padding:clamp(56px,8vw,110px) 0 clamp(48px,6vw,80px)}
+.bigword{font-family:var(--font-d);font-weight:200;font-size:clamp(64px,15vw,230px);line-height:.95;letter-spacing:-.06em;text-align:center;color:#C5CEDD;color:color-mix(in srgb,var(--ink) calc(var(--wp,0)*100%),#C5CEDD);transform:translateY(calc((1 - var(--wp,0))*50px));will-change:transform}
+.three{margin-top:clamp(28px,5vw,64px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.tcard{border-radius:26px;min-height:440px;padding:26px;position:relative;overflow:hidden;color:#fff;display:flex;flex-direction:column;gap:10px;will-change:transform}
+.tcard h3{font-weight:600;font-size:24px;letter-spacing:-.025em}
+.tcard p{font-size:15px;max-width:290px;opacity:.9}
+.tcard.a{background:linear-gradient(165deg,#3267B3,#12284C 75%)}
+.tcard.b{background:linear-gradient(165deg,#8190A8,#46556F 80%)}
+.tcard.c{background:linear-gradient(165deg,#1B2C4B,#08142A 80%)}
+.tcard .art{position:absolute;left:0;right:0;bottom:0;height:56%}
+.tcard.a .art{background:repeating-radial-gradient(circle at 70% 120%,transparent 0 26px,rgba(255,255,255,.28) 27px 28px)}
+.tcard.b .art{background-image:radial-gradient(rgba(255,255,255,.55) 2px,transparent 2.5px);background-size:28px 28px;-webkit-mask-image:linear-gradient(transparent,#000 70%);mask-image:linear-gradient(transparent,#000 70%)}
+.tcard.c .art{background:radial-gradient(circle at 78% 80%,rgba(255,74,96,.5),transparent 42%),repeating-linear-gradient(90deg,transparent 0 38px,rgba(255,255,255,.08) 39px 40px)}
+.tcard .tag{position:absolute;left:26px;bottom:24px;font-size:13px;font-weight:600;background:rgba(255,255,255,.16);border-radius:999px;padding:7px 14px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+
+/* statement */
+.stmt{min-height:clamp(480px,78vh,680px);display:grid;place-items:center;text-align:center;background:var(--navy);color:#fff}
+.stmt .bg{position:absolute;inset:-6%;background:radial-gradient(circle at 20% 30%,rgba(50,103,179,.55),transparent 45%),radial-gradient(circle at 80% 75%,rgba(200,16,46,.35),transparent 42%),repeating-linear-gradient(0deg,transparent 0 59px,rgba(255,255,255,.05) 60px),repeating-linear-gradient(90deg,transparent 0 59px,rgba(255,255,255,.05) 60px),linear-gradient(rgba(12,29,56,.62),rgba(12,29,56,.72)),url(img/skyline-dusk.webp) center/cover;transform:scale(calc(1 + var(--sp,0)*.12));will-change:transform}
+.stmt .in-w{position:relative;z-index:1;padding-top:64px;padding-bottom:64px;display:flex;flex-direction:column;align-items:center;gap:24px}
+.stmt h2{font-weight:300;font-size:clamp(34px,6vw,84px);line-height:1.02;letter-spacing:-.045em;max-width:980px}
+.stmt h2 b{font-weight:600}
+.stmt p{max-width:520px;color:var(--onDark);font-size:17px}
+
+/* training */
+.train{padding:clamp(48px,7vw,96px) 0}
+.train-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.train-head h2{font-weight:300;font-size:clamp(32px,4.4vw,58px);line-height:1.06;letter-spacing:-.035em;max-width:640px}
+.train-head h2 b{font-weight:600}
+.arrows{display:flex;gap:10px}
+.arrows button{width:52px;height:52px;border-radius:50%;border:0;background:var(--white);cursor:pointer;display:grid;place-items:center}
+.arrows button:hover{background:var(--ink)}
+.arrows button:hover svg{stroke:#fff}
+.arrows svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.track{margin-top:32px;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.course{flex:0 0 min(300px,82%);scroll-snap-align:start;background:var(--white);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.course small{font-weight:600;color:var(--red);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.course h3{font-weight:600;font-size:21px;line-height:1.2;letter-spacing:-.02em}
+.course .pr{font-family:var(--font-d);font-weight:300;font-size:54px;letter-spacing:-.04em;line-height:1}
+.course span{color:var(--muted);font-size:14px}
+.course .btn{margin-top:10px;height:46px}
+.note{margin-top:16px;font-size:13px;color:var(--muted)}
+
+/* contact */
+.sol-wrap{padding:clamp(48px,7vw,96px) 0}
+.sol-head h2{font-weight:300;font-size:clamp(30px,4.2vw,54px);line-height:1.06;letter-spacing:-.035em;max-width:820px}
+.sol-head h2 b{font-weight:600}
+.sol-grid{margin-top:clamp(28px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px}
+.sol-feat{margin-top:clamp(28px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;background:linear-gradient(165deg,#3267B3,#12284C 70%);color:#fff;border-radius:26px;padding:clamp(24px,3vw,40px);overflow:hidden}
+.feat-text{display:flex;flex-direction:column;gap:18px;align-items:flex-start;min-width:0}
+.feat-text h3{font-weight:300;font-size:clamp(34px,4vw,52px);letter-spacing:-.04em;line-height:1}
+.feat-text p{max-width:440px;color:var(--onDark)}
+.feat-img{background:#E6E8EC;border-radius:18px;overflow:hidden;min-width:0}
+.feat-img img{display:block;width:100%;height:auto}
+.sol-three{margin-top:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.scard{background:var(--white);border-radius:24px;padding:14px 14px 24px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.scard h3{font-weight:600;font-size:21px;letter-spacing:-.02em;padding:8px 8px 0}
+.scard p{font-size:14.5px;color:var(--muted);padding:0 8px}
+.shots{display:grid;gap:4px;grid-template-columns:1fr 1fr;border-radius:16px;overflow:hidden;align-self:stretch}
+.shots img{display:block;width:100%;height:100%;object-fit:cover;min-width:0}
+.shots.two{grid-template-rows:96px 88px}
+.shots.two img{grid-column:1/-1}
+.shots.trio{grid-template-rows:130px auto}
+.shots.trio img:nth-child(3){grid-column:1/-1;height:auto;object-fit:fill}
+.shots.trio.alt{grid-template-rows:190px}
+.shots.trio.alt img:nth-child(1){grid-row:1/3;height:190px}
+.shots.trio.alt{grid-template-rows:92px 92px}
+.shots.trio.alt img:nth-child(3){grid-column:2;height:100%;object-fit:cover}
+.sol-feat-old{position:relative;overflow:hidden;border-radius:26px;background:linear-gradient(165deg,#3267B3,#12284C 70%);color:#fff;padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:22px;align-items:flex-start;min-width:0}
+.sol-feat>*{position:relative;z-index:1}
+.sol-feat h3{font-weight:300;font-size:clamp(34px,4vw,52px);letter-spacing:-.04em;line-height:1;margin-top:14px}
+.sol-feat p{margin-top:14px;max-width:420px;color:var(--onDark)}
+.badge{display:inline-block;background:rgba(255,255,255,.16);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600}
+.zim{border-left:3px solid var(--redlit);padding-left:14px;display:flex;flex-direction:column;gap:2px}
+.zim span{color:var(--onDark);font-size:15px}
+.apps{position:absolute!important;right:-20px;bottom:-20px;display:grid;grid-template-columns:repeat(3,56px);gap:10px;opacity:.22;transform:rotate(-8deg)}
+.apps i{height:56px;border-radius:14px;background:#fff}
+.sol-list{margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sol-item,.sol-list .sol{background:var(--white);border-radius:20px;padding:16px 20px;display:flex;gap:16px;align-items:center;flex:1;min-width:0}
+.sol-list .sol>i{flex:none;width:48px;height:48px;border-radius:14px;background:linear-gradient(160deg,#EEF2F8,#CBD5E5);display:grid;place-items:center}
+.sol-list .sol svg{width:24px;height:24px;stroke:var(--navy2)}
+.sol-list .sol>div{min-width:0;flex:1}
+.sol-list .sol h3{font-weight:600;font-size:17px;letter-spacing:-.02em}
+.sol-list .sol p{font-size:14px;color:var(--muted)}
+.sol-list .sol a{font-weight:600;font-size:14px;color:var(--red);white-space:nowrap}
+.about{padding:clamp(48px,7vw,96px) 0}
+.about-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,6vw,88px);align-items:center}
+.about h2{font-weight:300;font-size:clamp(34px,5vw,64px);line-height:1.02;letter-spacing:-.04em}
+.about h2 b{font-weight:600}
+.about-top p{margin-top:18px;color:var(--muted);max-width:520px}
+.about-art{position:relative;aspect-ratio:4/3;max-width:100%;border-radius:26px;background:linear-gradient(160deg,#1B2C4B,#08142A);overflow:hidden;display:grid;place-items:center}
+.rack{display:grid;gap:8px;width:62%}
+.rack i{display:block;height:26px;border-radius:6px;background:#1E3A68;position:relative}
+.rack i::before{content:"";position:absolute;left:12px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--redlit);box-shadow:16px 0 0 #3267B3,32px 0 0 #3267B3}
+.rack i::after{content:"";position:absolute;right:12px;top:8px;bottom:8px;width:44%;background:repeating-linear-gradient(90deg,#2F4A78 0 6px,transparent 6px 10px);border-radius:3px}
+.about-art .ph{position:absolute;left:16px;bottom:14px;font-size:12px;color:var(--onDark);background:rgba(255,255,255,.12);border-radius:999px;padding:5px 12px}
+.team-head{scroll-margin-top:96px;margin-top:clamp(48px,7vw,96px)}
+.team{margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.person{background:var(--white);border-radius:24px;padding:clamp(20px,3vw,32px);display:flex;gap:22px;align-items:flex-start;min-width:0}
+.person>div:last-child{min-width:0}
+.ava{flex:none;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-d);font-weight:300;font-size:32px;letter-spacing:-.03em;color:#fff;background:linear-gradient(150deg,#3267B3,#12284C)}
+.ava.alt{background:linear-gradient(150deg,#C8102E,#7A0A1C)}
+.person h3{font-weight:600;font-size:21px;letter-spacing:-.02em}
+.person small{display:block;margin-top:2px;color:var(--red);font-weight:600;font-size:13px}
+.person p{margin-top:12px;font-size:14.5px;color:var(--muted)}
+.mapcard{display:block;margin-top:24px;border-radius:20px;overflow:hidden;position:relative;aspect-ratio:8/3;max-width:100%}
+.mapcard svg{width:100%;height:100%;display:block}
+.mapcard span{position:absolute;left:12px;bottom:12px;background:#fff;color:var(--ink);font-size:13px;font-weight:600;border-radius:999px;padding:7px 14px}
+.mapcard:hover span{background:var(--ink);color:#fff}
+.contact{padding:clamp(48px,7vw,96px) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,6vw,88px)}
+.contact h2{font-weight:300;font-size:clamp(34px,5vw,64px);line-height:1.02;letter-spacing:-.04em}
+.contact h2 b{font-weight:600}
+.facts{margin-top:28px;display:flex;flex-direction:column}
+.facts div{padding:14px 0;border-top:1px solid var(--line);display:flex;gap:18px}
+.facts div:last-child{border-bottom:1px solid var(--line)}
+.facts dt{width:90px;flex:none;color:var(--muted);font-size:14px}
+.facts dd{margin:0;font-weight:500}
+form{background:var(--white);border-radius:24px;padding:clamp(20px,3vw,32px);display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+form .full{grid-column:1/-1}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+input,select,textarea{width:100%;font-family:var(--font-b);font-size:16px;color:var(--ink);background:var(--panel);border:1.5px solid transparent;border-radius:14px;padding:0 16px;height:52px}
+textarea{height:auto;padding:14px 16px;resize:vertical}
+select{-webkit-appearance:none;appearance:none;background-color:var(--panel);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230B1B3A' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:44px;cursor:pointer}
+input:hover,select:hover,textarea:hover{border-color:var(--line)}
+.status{grid-column:1/-1;font-size:14px;color:var(--muted);min-height:22px}
+.status.err{color:var(--red)}
+
+footer{background:var(--navy);color:var(--onDark);border-radius:28px;margin-top:12px;padding:clamp(36px,5vw,56px) 0 28px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px}
+.foot .logo{color:#fff}.foot .logo b{color:var(--redlit)}
+.foot small{display:block;margin-top:10px;max-width:300px;font-size:14px}
+.foot nav{display:flex;gap:56px;flex-wrap:wrap;font-size:14px}
+.foot nav div{display:flex;flex-direction:column;gap:8px}
+.foot nav strong{color:#fff}
+.copy{margin-top:32px;padding-top:18px;border-top:1px solid #28406A;font-size:13px;color:#8EA0C2}
+
+/* dropdown + mobile menu */
+.bar-r{display:flex;align-items:center;gap:8px}
+.menu-btn{display:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--white);cursor:pointer;place-items:center}
+.menu-btn svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round}
+.dd{position:relative}
+.ddb{font:inherit;font-weight:500;font-size:15px;color:var(--ink);background:transparent;border:0;padding:8px 2px;cursor:pointer;display:flex;align-items:center;gap:4px;opacity:.85}
+.ddb:hover,.dd.open .ddb{opacity:1}
+.ddb svg{width:16px;height:16px;stroke:var(--ink);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.dd.open .ddb svg{transform:rotate(180deg)}
+.ddm{display:none;position:absolute;top:calc(100% + 12px);left:-18px;min-width:230px;background:var(--white);border-radius:18px;padding:8px;box-shadow:0 18px 40px -12px rgba(11,27,58,.35),0 0 0 1px rgba(11,27,58,.06)}
+.dd::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px}
+.dd.open .ddm{display:block}
+@media (hover:hover){.dd:hover .ddm{display:block}}
+.ddm a{display:block;padding:10px 14px;border-radius:12px;font-size:15px;opacity:1!important}
+.ddm a:hover,.ddm a[aria-current]{background:var(--ink);color:#fff}
+.mnav{position:absolute;left:0;right:0;top:calc(100% + 8px);background:var(--white);border-radius:22px;padding:14px;box-shadow:0 18px 40px -12px rgba(11,27,58,.35);display:flex;flex-direction:column;gap:2px;max-height:calc(100vh - 110px);overflow:auto}
+.mnav[hidden]{display:none}
+.mnav strong{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:10px 12px 4px}
+.mnav a{padding:11px 12px;border-radius:12px;font-weight:500}
+.mnav a:hover,.mnav a[aria-current]{background:var(--panel)}
+.bar{position:sticky}
+.bar>.bar-in{position:relative}
+.bar{--rel:1}
+/* service pages */
+.svc-head .in-w{padding:clamp(36px,6vw,80px) clamp(20px,4vw,56px);display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.crumb{font-size:13px;color:var(--muted)}
+.crumb a:hover{color:var(--red)}
+.svc-head h1{font-weight:300;font-size:clamp(40px,6.5vw,92px);line-height:1;letter-spacing:-.045em}
+.lead{max-width:640px;font-size:clamp(16px,1.7vw,20px);color:var(--muted)}
+.blk-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;padding-top:clamp(28px,4vw,48px);padding-bottom:clamp(28px,4vw,48px)}
+.blk.flip .blk-img{order:2}
+.blk-img{border-radius:22px;overflow:hidden;background:#DDE4EF;min-width:0}
+.blk-img img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.blk-img img[src$="isp-band.webp"]{aspect-ratio:auto;object-fit:fill}
+.blk-txt{min-width:0}
+.blk-txt h2{font-weight:600;font-size:clamp(24px,3vw,38px);line-height:1.1;letter-spacing:-.03em}
+.blk-txt p{margin-top:14px;color:var(--muted);max-width:520px}
+.inl{color:var(--red);font-weight:600;text-decoration:underline}
+.zimra .in-w{padding:clamp(32px,5vw,56px) clamp(20px,4vw,56px);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.zimra h2{font-weight:300;font-size:clamp(30px,4.2vw,54px);letter-spacing:-.035em;margin-top:8px}
+.zimra p{font-size:clamp(18px,2vw,24px);max-width:360px}
+.note-p .in-w{padding:24px clamp(20px,4vw,56px);color:var(--muted);font-size:14px}
+.cta .in-w{padding:clamp(40px,6vw,72px) clamp(20px,4vw,56px);display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.cta h2{font-weight:300;font-size:clamp(30px,4.5vw,60px);letter-spacing:-.04em}
+.cta p{color:var(--onDark);max-width:480px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.by{font-size:.28em;font-weight:400;letter-spacing:0;color:var(--muted);white-space:nowrap}
+.plans{padding:clamp(40px,6vw,80px) clamp(20px,4vw,56px)}
+.plans h2{font-weight:300;font-size:clamp(30px,4.2vw,54px);letter-spacing:-.035em}
+.plan-grid{margin-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+.plan{background:var(--white);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.plan h3{background:var(--navy2);color:#fff;text-align:center;font-weight:600;font-size:22px;letter-spacing:-.02em;padding:18px 12px}
+.plan.b h3{background:var(--red)}
+.pp{text-align:center;font-family:var(--font-d);font-weight:300;font-size:36px;letter-spacing:-.03em;padding:18px 12px 6px;color:var(--ink)}
+.plan ul{list-style:none;margin:0;padding:6px 20px 12px;flex:1}
+.plan li{padding:11px 0 11px 28px;border-top:1px solid var(--line);position:relative;font-size:15px}
+.plan li::before{content:"";position:absolute;left:4px;top:15px;width:10px;height:6px;border-left:2px solid var(--red);border-bottom:2px solid var(--red);transform:rotate(-45deg)}
+.pf{background:var(--panel);padding:18px 20px 22px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;font-size:14px;color:var(--muted)}
+.pnote{margin-top:14px;font-size:13px;color:var(--muted)}
+.auth-wrap{padding:clamp(36px,6vw,80px) clamp(20px,4vw,56px)!important;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.auth-wrap h1{font-weight:300;font-size:clamp(38px,5.5vw,72px);line-height:1;letter-spacing:-.04em}
+form.auth{width:min(440px,100%);grid-template-columns:minmax(0,1fr);margin-top:8px}
+form.auth .btn{width:100%}
+.auth-link{justify-self:end;font-size:14px;font-weight:600;color:var(--red);margin-top:-6px}
+.auth-alt{font-size:15px}
+.auth-note{font-size:13px;color:var(--muted);max-width:440px}
+.tr-photo{margin:0;padding:0;background:none}
+.tr-photo img{display:block;width:100%;height:clamp(180px,32vw,360px);object-fit:cover;border-radius:28px}
+.tr-sec{padding:clamp(40px,6vw,80px) clamp(20px,4vw,56px)}
+.tr-sec h2{font-weight:300;font-size:clamp(30px,4.2vw,54px);letter-spacing:-.035em;line-height:1.05}
+.tr-lead{margin-top:14px;color:var(--muted);max-width:760px}
+.tc-l{display:flex;align-items:center;gap:10px}
+.clogo{width:40px;height:40px;object-fit:contain;display:block}
+.h-logo{display:flex;align-items:center;gap:16px}
+.h-logo img{width:clamp(40px,5vw,56px);height:auto;flex:none}
+.tc-grid{margin-top:28px;display:grid;gap:14px;align-items:stretch}
+.tc-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tc-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tcourse{background:var(--white);border-radius:24px;padding:clamp(20px,2.4vw,30px);display:flex;flex-direction:column;gap:8px;min-width:0}
+.tc-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.code{background:var(--navy2);color:#fff;font-family:var(--font-d);font-weight:800;font-size:13px;letter-spacing:.06em;border-radius:999px;padding:6px 14px}
+.dur{font-size:13px;font-weight:600;color:var(--red)}
+.tcourse h3{font-weight:600;font-size:22px;letter-spacing:-.02em;line-height:1.15;margin-top:6px}
+.tcourse .pr{font-family:var(--font-d);font-weight:300;font-size:48px;letter-spacing:-.04em;line-height:1}
+.tcourse h4{margin:12px 0 0;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tcourse p{font-size:14.5px;margin:0}
+.tcourse .nt,.nt{font-size:13.5px;color:var(--muted)}
+.tl-list{margin:6px 0 0;padding-left:18px;font-size:14.5px;display:flex;flex-direction:column;gap:4px}
+.sched{margin-top:auto;padding-top:14px;font-size:14px}
+.tcourse .btn{margin-top:10px;align-self:flex-start}
+.info-grid{margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.info{background:var(--white);border-radius:24px;padding:clamp(20px,2.4vw,30px);min-width:0}
+.info h3{font-weight:600;font-size:20px;letter-spacing:-.02em;margin-bottom:8px}
+.info p{font-size:14.5px;color:var(--muted)}
+.info p+.tl-list{margin-top:8px}
+.info .nt{margin-top:10px}
+.trainer{display:flex;gap:clamp(18px,3vw,36px);align-items:flex-start;background:var(--white);border-radius:24px;padding:clamp(22px,3vw,40px)}
+.trainer>div:last-child{min-width:0}
+.trainer h3{font-weight:600;font-size:26px;letter-spacing:-.025em;margin:6px 0 10px}
+.trainer p{color:var(--muted);max-width:640px;margin-bottom:8px}
+.important .in-w{padding:28px clamp(20px,4vw,56px);display:flex;flex-direction:column;gap:10px}
+.important b{color:var(--red)}
+.important .quote{color:var(--muted);font-size:15px}
+/* chat widget */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.chat-fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;width:58px;height:58px;border-radius:50%;border:0;background:var(--red);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 12px 28px -8px rgba(200,16,46,.6);transition:transform .2s}
+.chat-fab:hover{transform:scale(1.06)}
+.chat-fab svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chat{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:71;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100vh - 130px));background:var(--white);border-radius:22px;box-shadow:0 24px 60px -14px rgba(11,27,58,.5),0 0 0 1px rgba(11,27,58,.08);display:flex;flex-direction:column;overflow:hidden}
+.chat[hidden]{display:none}
+.chat-h{background:var(--navy2);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.chat-h .dot{width:36px;height:36px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-family:var(--font-d);font-weight:800;font-size:15px}
+.chat-h strong{display:block;font-size:15px}
+.chat-h small{font-size:12px;color:var(--onDark)}
+.chat-x{margin-left:auto;background:transparent;border:0;color:#fff;cursor:pointer;width:32px;height:32px;border-radius:50%;font-size:20px;line-height:1}
+.chat-x:hover{background:rgba(255,255,255,.14)}
+.chat-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:8px;background:var(--panel)}
+.msg{max-width:84%;padding:10px 14px;border-radius:16px;font-size:14.5px;line-height:1.45;overflow-wrap:anywhere}
+.msg.bot{background:var(--white);border-bottom-left-radius:4px;align-self:flex-start;box-shadow:0 1px 0 rgba(11,27,58,.06)}
+.msg.me{background:var(--navy2);color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.msg a{color:var(--red);font-weight:600;text-decoration:underline}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start;max-width:94%}
+.chips button{font:inherit;font-size:13.5px;font-weight:600;color:var(--navy2);background:var(--white);border:1.5px solid var(--navy2);border-radius:999px;padding:7px 13px;cursor:pointer}
+.chips button:hover{background:var(--navy2);color:#fff}
+.chat .lead{background:var(--white);border-radius:16px;padding:12px;display:grid;gap:8px;align-self:stretch}
+.chat .lead input,.chat .lead textarea{height:44px;font-size:15px;border:1.5px solid var(--line);background:var(--panel)}
+.chat .lead textarea{height:auto}
+.chat .lead .btn{height:44px;width:100%}
+.chat .lead .err{font-size:13px;color:var(--red);min-height:0}
+.chat-f{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:var(--white)}
+.chat-f input{flex:1;height:44px;font-size:15px}
+.chat-f button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--red);cursor:pointer;display:grid;place-items:center}
+.chat-f button svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.typing-d{display:inline-flex;gap:4px}
+.typing-d i{width:6px;height:6px;border-radius:50%;background:#9AA8C0;animation:bnc 1s infinite}
+.typing-d i:nth-child(2){animation-delay:.15s}.typing-d i:nth-child(3){animation-delay:.3s}
+@keyframes bnc{50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.typing-d i{animation:none}}
+@media (max-width:980px){
+  .tc-grid.two,.tc-grid.three,.info-grid{grid-template-columns:minmax(0,1fr)}
+  .trainer{flex-direction:column}
+  .plan-grid{grid-template-columns:minmax(0,1fr)}
+  .blk-in{grid-template-columns:minmax(0,1fr)}
+  .blk.flip .blk-img{order:0}
+  .intro,.contact,.about-top,.team,.sol-grid,.sol-feat,.sol-three,.sol-list{grid-template-columns:minmax(0,1fr)}
+  .three{grid-template-columns:minmax(0,1fr)}
+  .tcard{min-height:340px}
+  .wf-cols,.wf-row{grid-template-columns:110px 1fr}
+  .wf-opts{grid-template-columns:minmax(0,1fr)}
+  .opt+.opt{border-left:0;border-top:1px solid #28406A}
+  .wf-head{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:860px){
+  .nav{display:none}
+  .menu-btn{display:grid}
+  .bar-r .btn{display:none}
+  .tl-grid{grid-template-columns:minmax(0,1fr);gap:18px;padding-left:44px}
+  .tl-line,.tl-fill{top:12px;bottom:12px;left:14px;right:auto;width:1px;height:auto}
+  .tl-fill{width:2px;margin:0 0 0 -.5px;transform-origin:top;transform:scaleY(var(--p,0))}
+  .st{align-items:stretch;text-align:left}
+  .st .lab{position:relative}
+  .st .nd{position:absolute;left:-37px;top:8px;margin:0}
+  .st .con{display:none}
+  .card{margin-top:6px}
+  .chip-row{display:none}
+  .hero::after{background:linear-gradient(180deg,rgba(5,11,24,.35),rgba(5,11,24,.85) 65%)}
+  .prob{grid-template-columns:minmax(0,1fr);gap:4px}
+  form{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .wf-cols{display:none}
+  .wf-row{grid-template-columns:minmax(0,1fr)}
+  .wf-name{flex-direction:row;padding:20px 0 8px;justify-content:flex-start}
+  .pulse{display:none}
+  .wf-opts{border-left:0}
+  .opt{padding:18px 0}
+  .opt i{width:60px;height:60px}
+  .hero .in-w{padding-top:100px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .ln>span{animation:none;transform:none}
+  .cur{animation:none}
+  .hbg.on{animation:none}
+  .hero-sub,.hero-cta,.chip-row{animation:none;opacity:1}
+  .js .rv{opacity:1;transform:none;transition:none}
+  .card{opacity:1;transform:none;transition:none}
+  .pulse::after{animation:none}
+}
+</style>
+
+</head>
+<body>
+<canvas id="gnet" aria-hidden="true"></canvas>
+<div class="bar">
+  <div class="bar-in">
+    <a class="logo" href="#top" aria-label="GeeNet home">
+      <svg width="36" height="36" viewBox="0 0 48 48" fill="none" stroke="#0B1B3A" stroke-width="3" aria-hidden="true"><circle cx="24" cy="24" r="19"/><path d="M5 24h38M24 5c8 8 8 30 0 38M24 5c-8 8-8 30 0 38" stroke-width="2.2"/><path d="M35 8a19 19 0 0 1 8 16" stroke="#C8102E" stroke-width="4" stroke-linecap="round"/></svg>
+      <span>Gee<b>Net</b></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <div class="dd" id="dd">
+        <button class="ddb" id="ddb" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="ddm">Services <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="ddm" id="ddm">
+          <a href="#training">Training</a><a href="#odoo-erp">Odoo ERP</a><a href="#yotracker">Yotracker</a><a href="#iot-solutions">IoT solutions</a><a href="#isp-services">ISP services</a><a href="#system-integration">System integration</a>
+        </div>
+      </div>
+      <a href="#process">How we work</a>
+      <div class="dd" id="dd2">
+        <button class="ddb" id="ddb2" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="ddm2">About us <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="ddm" id="ddm2"><a href="#about">About us</a><a href="#team">Our team</a><a href="#contact">Contact us</a></div>
+      </div>
+    </nav>
+    <div class="bar-r"><a class="btn ghost" href="#signin">Sign in</a><a class="btn red" href="#contact">Request a quote</a><button class="menu-btn" id="mb" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+    <div class="progress" aria-hidden="true"><i id="pbar"></i></div>
+  </div>
+  <div class="mnav" id="mnav" hidden>
+    <strong>Services</strong>
+    <a href="#training">Training</a><a href="#odoo-erp">Odoo ERP</a><a href="#yotracker">Yotracker</a><a href="#iot-solutions">IoT solutions</a><a href="#isp-services">ISP services</a><a href="#system-integration">System integration</a>
+    <strong>Company</strong>
+    <a href="#process">How we work</a><a href="#about">About us</a><a href="#team">Our team</a><a href="#contact">Contact us</a>
+    <strong>Account</strong>
+    <a href="#signin">Sign in</a><a href="#signup">Sign up</a>
+  </div>
+</div>
+
+
+<main id="top">
+<div id="view-home">
+  <section class="panel hero" aria-label="Introduction">
+    <div class="hbg b2 on" aria-hidden="true"></div>
+    <canvas id="net" aria-hidden="true"></canvas>
+    <div class="in-w">
+      <h1>
+        <span class="ln" style="--i:0"><span>Connectivity</span></span>
+        <span class="ln" style="--i:1"><span>your business</span></span>
+        <span class="ln" style="--i:2"><span>can <em>rely on.</em></span></span>
+      </h1>
+      <p class="hero-sub">Internet, networks, security, Odoo and tracking, built and supported by certified engineers in Harare.</p>
+      <div class="hero-cta">
+        <a class="btn red" href="#contact">Request a quote</a>
+        <a class="btn ghost" href="#training">Book training</a>
+      </div>
+    </div>
+    <div class="chip-row"><span>MikroTik certified</span><span>Avondale, Harare</span></div>
+  </section>
+
+  <section class="panel" id="services" aria-label="Services">
+    <div class="in-w">
+      <div class="intro">
+        <h2 class="rv">Most businesses <b>patch</b> their IT. We build it to <b>work.</b></h2>
+        <div class="probs">
+          <div class="prob rv" style="--d:.05s"><strong>Slow, unreliable internet</strong><span>Dropped calls and stalled payments cost real money.</span></div>
+          <div class="prob rv" style="--d:.12s"><strong>No protection online</strong><span>Malware and phishing get through an open network.</span></div>
+          <div class="prob rv" style="--d:.19s"><strong>Systems that don't talk</strong><span>Stock, sales and accounts live in different places.</span></div>
+        </div>
+      </div>
+
+      <div class="tl" id="tl">
+        <div class="tl-grid">
+          <div class="tl-line"></div><div class="tl-fill" id="tlfill"></div>
+
+          <div class="st"><div class="lab">Connect</div><div class="nd"></div><div class="con"></div>
+            <div class="card"><div class="art"><img src="img/isp-offices.webp" alt="Connected office buildings" loading="lazy" decoding="async"></div>
+              <h3>Internet and networks</h3><p>Business internet, managed connectivity, microwave links, Wi-Fi and routers.</p><a href="#isp-services">Learn more</a></div></div>
+
+          <div class="st"><div class="lab">Protect</div><div class="nd"></div><div class="con"></div>
+            <div class="card"><div class="art"><img src="img/si-network.webp" alt="Servers in a rack" loading="lazy" decoding="async"></div>
+              <h3>Network security</h3><p>Genforcer firewall with content filtering, malware and phishing protection.</p><a href="#contact">Get a quote</a></div></div>
+
+          <div class="st"><div class="lab">Run</div><div class="nd"></div><div class="con"></div>
+            <div class="card"><div class="art"><img src="img/odoo.webp" alt="A screen showing business stages and charts" loading="lazy" decoding="async"></div>
+              <h3>Odoo ERP</h3><p>Accounting, inventory and sales in one system, set up around your business.</p><a href="#odoo-erp">Learn more</a></div></div>
+
+          <div class="st"><div class="lab">Track</div><div class="nd"></div><div class="con"></div>
+            <div class="card"><div class="art"><img src="img/iot-fleet.webp" alt="Phone showing live navigation" loading="lazy" decoding="async"></div>
+              <h3>Tracking and IoT</h3><p>Yotracker for vehicles, assets and staff, plus sensors and integration.</p><a href="#iot-solutions">Learn more</a></div></div>
+
+          <div class="st"><div class="lab">Train</div><div class="nd"></div><div class="con"></div>
+            <div class="card"><div class="art logos"><img src="img/mikrotik.png" alt="MikroTik logo"><img src="img/ubiquiti.png" alt="Ubiquiti logo"></div>
+              <h3>MikroTik and Ubiquiti training</h3><p>Hands-on certification courses with certified trainers in Harare.</p><a href="#training">See courses</a></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel dark" id="process" aria-label="How we work">
+    <div class="in-w">
+      <div class="wf">
+        <div class="wf-head">
+          <h2 class="rv">From first call to a <b>network that runs.</b></h2>
+          <p class="rv" style="--d:.1s">Every project follows the same three steps, with options that fit your size and budget.</p>
+        </div>
+        <div class="wf-cols"><span>What we do</span><span>Options</span></div>
+
+        <div class="wf-row rv">
+          <div class="wf-name">Plan<div class="pulse" style="--d:0s"></div></div>
+          <div class="wf-opts">
+            <div class="opt"><div><small>Option I</small><strong>Site survey</strong><span>We visit, measure and list what you have.</span></div><i><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></i></div>
+            <div class="opt"><div><small>Option II</small><strong>Design and quote</strong><span>A clear plan with a fixed price.</span></div><i><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg></i></div>
+          </div>
+        </div>
+        <div class="wf-row rv">
+          <div class="wf-name">Build<div class="pulse" style="--d:.8s"></div></div>
+          <div class="wf-opts">
+            <div class="opt"><div><small>Option I</small><strong>Install and configure</strong><span>Cabling, radios, routers and firewalls set up properly.</span></div><i><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></i></div>
+            <div class="opt"><div><small>Option II</small><strong>Systems and software</strong><span>Odoo, tracking and integrations connected to your network.</span></div><i><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10"/></svg></i></div>
+          </div>
+        </div>
+        <div class="wf-row rv">
+          <div class="wf-name">Support<div class="pulse" style="--d:1.6s"></div></div>
+          <div class="wf-opts">
+            <div class="opt"><div><small>Option I</small><strong>Fixes and monitoring</strong><span>Someone local to call when it matters.</span></div><i><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg></i></div>
+            <div class="opt"><div><small>Option II</small><strong>Staff training</strong><span>Your team learns to run it with MikroTik and Ubiquiti courses.</span></div><i><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5zM7 11.5V16c0 1.5 2.2 3 5 3s5-1.5 5-3v-4.5"/></svg></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Why GeeNet" id="why">
+    <div class="in-w conn">
+      <div class="bigword" id="bigword">Connected.</div>
+      <div class="three">
+        <div class="tcard a" data-speed=".05"><h3>Business internet</h3><p>Reliable connectivity for offices, schools and sites, sized to your team.</p><div class="art"><img src="img/isp-offices.webp" alt="" loading="lazy" decoding="async"></div><span class="tag">Networks</span></div>
+        <div class="tcard b" data-speed=".13"><h3>Certified skills</h3><p>MikroTik and Ubiquiti courses taught by engineers who do this work every week.</p><div class="art"><img src="img/si-radio.webp" alt="" loading="lazy" decoding="async"></div><span class="tag">Training</span></div>
+        <div class="tcard c" data-speed=".22"><h3>Systems that talk</h3><p>Odoo, tracking and your network working as one, with clear reports.</p><div class="art"><img src="img/laptop-charts.webp" alt="" loading="lazy" decoding="async"></div><span class="tag">Software</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel stmt" aria-label="Our promise">
+    <div class="bg" id="stbg"></div>
+    <div class="in-w">
+      <h2 class="rv">Local engineers. <b>Certified skills.</b> Support when it matters.</h2>
+      <p class="rv" style="--d:.1s">Based in Avondale, Harare, working with private and public sector clients across the country.</p>
+      <div class="rv" style="--d:.2s;display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
+        <a class="btn red" href="#contact">Request a quote</a>
+        <a class="btn ghostl" href="#training">See training</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="about" aria-label="About us">
+    <div class="in-w about">
+      <div class="about-top">
+        <div>
+          <div class="eyebrow rv">About us</div>
+          <h2 class="rv" style="margin-top:14px">We care about <b>results.</b></h2>
+          <p class="rv" style="--d:.08s">At GeeNet, we provide solutions that are specially tailored to each and every client's specific needs. We make sure we understand the business as if it were our own. We identify the challenges and create strategies that turn every problem into an opportunity, and we make sure those strategies are secure and run without interrupting our clients' businesses.</p>
+          <p class="rv" style="--d:.14s">We think that making industry-specific knowledge available is crucial to a brighter future.</p>
+          <a class="btn ink rv" style="--d:.2s;margin-top:8px" href="#contact">Work with us</a>
+        </div>
+        <div class="about-art photo rv" style="--d:.1s"><img src="img/about-engineer.webp" alt="A hand holding a phone with a Wi-Fi analyzer in front of network equipment" loading="lazy" decoding="async"></div>
+      </div>
+
+      <div class="team-head" id="team"><h2 class="rv">Our <b>team</b></h2></div>
+      <div class="team">
+        <article class="person rv">
+          <div class="ava pic"><img src="img/david.webp" alt="David Gumbo"></div>
+          <div>
+            <h3>David Gumbo</h3>
+            <small>Co-Founder, Director of Technical and Operations</small>
+            <p>David has been closely involved in the engineering and planning of several radio and fibre network developments across Zimbabwe and the Southern African region. In his current role he is responsible for a range of engineering projects and network planning activities across Zimbabwe, including adding new PoPs, network integration, international capacity planning, IP transit and peering.</p>
+          </div>
+        </article>
+        <article class="person rv" style="--d:.1s">
+          <div class="ava pic"><img src="img/nancy.webp" alt="Nancy Gwarazimba"></div>
+          <div>
+            <h3>Nancy Gwarazimba</h3>
+            <small>Co-Founder, Project and Procurement Manager</small>
+            <p>Nancy has worked in the purchasing and supply industry, mainly in procurement at a global level, with more than 4 years of experience in the field. She has also worked in marketing as a network marketing agent for [YEARS] years at Doves. Nancy holds a Bachelor's degree in Purchasing and Supply Chain Management, including project management.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="contact" aria-label="Contact">
+    <div class="in-w contact">
+      <div>
+        <div class="eyebrow rv">Contact us</div>
+        <h2 class="rv" style="margin-top:14px">Tell us what you <b>need.</b></h2>
+        <p class="rv" style="--d:.06s;margin-top:16px;color:var(--muted);max-width:420px">Contact us about anything related to our company or services. We'll do our best to get back to you as soon as possible.</p>
+        <dl class="facts rv" style="--d:.1s;margin-bottom:0">
+          <div><dt>Company</dt><dd>GeeNet (Pvt) Ltd</dd></div>
+          <div><dt>Visit</dt><dd>183 A1 Highway (2nd Street Ext.), Avondale, Harare</dd></div>
+          <div><dt>Call</dt><dd>+263 (8612) 589 119<br>+263 (77) 7589 119</dd></div>
+          <div><dt>Email</dt><dd>info@geenet.co.zw</dd></div>
+          <div><dt>Hours</dt><dd>Monday to Friday, 8am to 5pm<br>Saturday, 8am to 12pm</dd></div>
+        </dl>
+        <a class="mapcard rv" style="--d:.16s" href="https://www.google.com/maps/search/?api=1&amp;query=183+A1+Highway+Avondale+Harare" target="_blank" rel="noopener" aria-label="Open GeeNet's address in Google Maps">
+          <svg viewBox="0 0 400 150" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="400" height="150" fill="#DDE4EF"/><path d="M-10 110C90 90 150 60 230 70S350 30 420 20" stroke="#fff" stroke-width="12" fill="none"/><path d="M180 -10C190 50 200 100 230 160" stroke="#fff" stroke-width="8" fill="none"/><path d="M-10 40L420 120" stroke="#EEF2F8" stroke-width="5" fill="none"/><path d="M200 38c-10 0-17 7-17 16 0 12 17 30 17 30s17-18 17-30c0-9-7-16-17-16z" fill="#C8102E"/><circle cx="200" cy="54" r="6" fill="#fff"/></svg>
+          <span>Open in Google Maps</span>
+        </a>
+      </div>
+      <form id="qf" class="rv" style="--d:.1s" novalidate>
+        <div><label for="fn">Your name *</label><input id="fn" name="name" type="text" autocomplete="name" required></div>
+        <div><label for="fp">Phone number</label><input id="fp" name="phone" type="tel" autocomplete="tel" value="+263"></div>
+        <div><label for="fe">Your email *</label><input id="fe" name="email" type="email" autocomplete="email" required></div>
+        <div><label for="fc">Your company *</label><input id="fc" name="company" type="text" autocomplete="organization" required></div>
+        <div class="full"><label for="fs">Subject *</label>
+          <select id="fs" name="topic"><option>Internet and networks</option><option>Network security</option><option>Odoo ERP</option><option>Vehicle tracking and IoT</option><option>Training</option><option>Something else</option></select></div>
+        <div class="full"><label for="fm">Your question *</label><textarea id="fm" name="message" rows="4" required></textarea></div>
+        <div class="full"><button class="btn red" type="submit" style="width:100%">Send request</button></div>
+        <div class="status" id="st" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+</div>
+<div id="view-svc" hidden>
+<article class="svc" data-svc="odoo-erp" data-title="Odoo ERP" hidden>
+<section class="panel svc-head"><div class="in-w"><nav class="crumb" aria-label="Breadcrumb"><a href="#top">Home</a> / <a href="#services">Services</a> / <span>Odoo ERP</span></nav><div class="eyebrow">Odoo ERP</div><h1>Odoo ERP</h1><p class="lead">50,000+ companies trust Odoo. Join us and make your company a better place, with accounting, sales, inventory and more in one system.</p><a class="btn red" href="#contact">Request a quote</a></div></section>
+<section class="panel blk"><div class="in-w blk-in"><div class="blk-img"><img src="img/odoo.webp" alt="A screen showing business stages and charts" loading="lazy" decoding="async"></div><div class="blk-txt"><h2>Odoo, set up for your business</h2><p>GeeNet is an Odoo partner. We set up the apps your team needs and connect them so everyone works from one system.</p></div></div></section>
+<section class="panel zimra"><div class="in-w"><div><div class="eyebrow">Zimbabwe</div><h2>ZIMRA integration</h2></div><p>Fiscalise your receipts with Odoo.</p></div></section>
+<section class="panel dark cta"><div class="in-w"><h2>Ready to talk?</h2><p>Tell us what you need and we will come back to you as soon as possible.</p><div class="cta-row"><a class="btn red" href="#contact">Contact us</a><a class="btn ghostl" href="#top">Back to home</a></div></div></section>
+</article>
+<article class="svc" data-svc="yotracker" data-title="Yotracker" hidden>
+<section class="panel svc-head"><div class="in-w"><nav class="crumb" aria-label="Breadcrumb"><a href="#top">Home</a> / <a href="#services">Services</a> / <span>Yotracker</span></nav><div class="eyebrow">Tracking</div><h1>Yotracker <span class="by">by GeeNet</span></h1><p class="lead">An easy to use, intuitive and modern tracking system for vehicles, assets and people.</p><a class="btn red" href="#plans">See subscriptions</a></div></section>
+<section class="panel blk"><div class="in-w blk-in"><div class="blk-img"><img src="img/yotracker.webp" alt="Workers and vehicles with location pins on a map" loading="lazy" decoding="async"></div><div class="blk-txt"><h2>Simply powerful</h2><p>We have spent a considerable amount of time making our system intuitive, discoverable and easy to use. One of our company slogans is "simply powerful", meaning the system needs to be very simple to use while remaining very powerful. Others claim to have an easy to use system, however, our customers always comment our system is by far the easiest to use.</p></div></div></section>
+<section class="panel" id="plans"><div class="in-w plans"><h2>Choose a subscription</h2><div class="plan-grid"><div class="plan a"><h3>YoMonth</h3><div class="pp">[PRICE]</div><ul><li>Location track and trace</li><li>Geofencing and anti-theft solution</li><li>Extensive remote monitoring</li><li>Blocking engine remotely</li><li>24/7 support</li></ul><div class="pf"><em>Instant setup, satisfied or reimbursed.</em><a class="btn red" href="#contact">Order now</a></div></div><div class="plan b"><h3>YoQuarter</h3><div class="pp">[PRICE]</div><ul><li>Location track and trace</li><li>Geofencing and anti-theft solution</li><li>Extensive remote monitoring</li><li>Blocking engine remotely</li><li>24/7 support</li></ul><div class="pf"><em>Instant setup, satisfied or reimbursed.</em><a class="btn red" href="#contact">Order now</a></div></div><div class="plan a"><h3>YoAnnual</h3><div class="pp">[PRICE]</div><ul><li>Location track and trace</li><li>Geofencing and anti-theft solution</li><li>Extensive remote monitoring</li><li>Blocking engine remotely</li><li>24/7 support</li></ul><div class="pf"><em>Instant setup, satisfied or reimbursed.</em><a class="btn red" href="#contact">Order now</a></div></div></div><p class="pnote">Prices to be confirmed by GeeNet.</p></div></section>
+<section class="panel dark cta"><div class="in-w"><h2>Ready to talk?</h2><p>Tell us what you need and we will come back to you as soon as possible.</p><div class="cta-row"><a class="btn red" href="#contact">Contact us</a><a class="btn ghostl" href="#top">Back to home</a></div></div></section>
+</article>
+<article class="svc" data-svc="iot-solutions" data-title="IoT solutions" hidden>
+<section class="panel svc-head"><div class="in-w"><nav class="crumb" aria-label="Breadcrumb"><a href="#top">Home</a> / <a href="#services">Services</a> / <span>IoT solutions</span></nav><div class="eyebrow">IoT</div><h1>IoT solutions</h1><p class="lead">Monitoring and management platforms for agriculture, mining and fleets.</p><a class="btn red" href="#contact">Request a quote</a></div></section>
+<section class="panel blk"><div class="in-w blk-in"><div class="blk-img"><img src="img/iot-hero.webp" alt="Mining truck and a harvester in the field" loading="lazy" decoding="async"></div><div class="blk-txt"><h2>Agriculture and mining</h2><p>A comprehensive mining and agriculture management platform that supports real-time monitoring, geotagging of farms and mining sites, digitised farmer and farm records, crop productivity tracking, remote advisory exchange, and tools designed to enhance overall farm efficiency and field-officer productivity.</p></div></div></section>
+<section class="panel blk flip"><div class="in-w blk-in"><div class="blk-img"><img src="img/iot-fleet.webp" alt="Phone showing live navigation on a road" loading="lazy" decoding="async"></div><div class="blk-txt"><h2>Fleet management system</h2><p>Helps you monitor vehicle location, driver behaviour, harsh acceleration, crash detection and anti-theft solutions. See our <a class="inl" href="#yotracker">Yotracker page</a> for more.</p></div></div></section>
+<section class="panel dark cta"><div class="in-w"><h2>Ready to talk?</h2><p>Tell us what you need and we will come back to you as soon as possible.</p><div class="cta-row"><a class="btn red" href="#contact">Contact us</a><a class="btn ghostl" href="#top">Back to home</a></div></div></section>
+</article>
+<article class="svc" data-svc="isp-services" data-title="ISP services" hidden>
+<section class="panel svc-head"><div class="in-w"><nav class="crumb" aria-label="Breadcrumb"><a href="#top">Home</a> / <a href="#services">Services</a> / <span>ISP services</span></nav><div class="eyebrow">ISP</div><h1>ISP services</h1><p class="lead">High-performance connectivity wherever your offices operate.</p><a class="btn red" href="#contact">Request a quote</a></div></section>
+<section class="panel blk"><div class="in-w blk-in"><div class="blk-img"><img src="img/isp-offices.webp" alt="Connected office buildings" loading="lazy" decoding="async"></div><div class="blk-txt"><h2>A smarter way to connect your offices</h2><p>Software-defined WAN and secure VPN solutions built for modern businesses.</p></div></div></section>
+<section class="panel blk flip"><div class="in-w blk-in"><div class="blk-img"><img src="img/isp-band.webp" alt="High-performance connectivity wherever your offices operate" loading="lazy" decoding="async"></div><div class="blk-txt"><h2>Secure connections over the internet</h2><p>Secure, encrypted tunnels connect your offices and data centres while providing protected access to cloud-based applications, ensuring end-to-end security for distributed teams across all locations.</p></div></div></section>
+<section class="panel blk"><div class="in-w blk-in"><div class="blk-img"><img src="img/isp-vpn.webp" alt="Person working remotely with a laptop and tablet" loading="lazy" decoding="async"></div><div class="blk-txt"><h2>Advanced VPN virtualisation</h2><p>Our VPN solution supports IPsec, L2TP and PPTP protocols, combined with policy-based routing and network segmentation to deliver flexible, secure and controlled connectivity.</p></div></div></section>
+<section class="panel dark cta"><div class="in-w"><h2>Ready to talk?</h2><p>Tell us what you need and we will come back to you as soon as possible.</p><div class="cta-row"><a class="btn red" href="#contact">Contact us</a><a class="btn ghostl" href="#top">Back to home</a></div></div></section>
+</article>
+<article class="svc" data-svc="system-integration" data-title="System integration" hidden>
+<section class="panel svc-head"><div class="in-w"><nav class="crumb" aria-label="Breadcrumb"><a href="#top">Home</a> / <a href="#services">Services</a> / <span>System integration</span></nav><div class="eyebrow">Integration</div><h1>System integration</h1><p class="lead">Network, radio and software systems planned and joined up end to end.</p><a class="btn red" href="#contact">Request a quote</a></div></section>
+<section class="panel blk"><div class="in-w blk-in"><div class="blk-img"><img src="img/si-radio.webp" alt="Microwave radio link tower" loading="lazy" decoding="async"></div><div class="blk-txt"><h2>Radio transmission systems</h2><p>End-to-end network management, managed connectivity solutions, microwave and radio link deployment, enterprise network planning, email hosting services, GSM signal enhancement, and WiFi access points and router solutions.</p></div></div></section>
+<section class="panel blk flip"><div class="in-w blk-in"><div class="blk-img"><img src="img/si-network.webp" alt="Servers in a rack" loading="lazy" decoding="async"></div><div class="blk-txt"><h2>Network system development and planning</h2><p>Network management, managed connectivity, microwave transmission systems, enterprise network design, email hosting, GSM boosters, WiFi access points and routers.</p></div></div></section>
+<section class="panel blk"><div class="in-w blk-in"><div class="blk-img"><img src="img/si-software.webp" alt="Code running on a laptop screen" loading="lazy" decoding="async"></div><div class="blk-txt"><h2>Web development and database service solutions</h2><p>Website design, custom web applications, database setup and optimisation, API integration, enterprise system planning, secure hosting and maintenance support.</p></div></div></section>
+<section class="panel dark cta"><div class="in-w"><h2>Ready to talk?</h2><p>Tell us what you need and we will come back to you as soon as possible.</p><div class="cta-row"><a class="btn red" href="#contact">Contact us</a><a class="btn ghostl" href="#top">Back to home</a></div></div></section>
+</article>
+<article class="svc" data-svc="training" data-title="Training" hidden>
+<section class="panel svc-head"><div class="in-w"><nav class="crumb" aria-label="Breadcrumb"><a href="#top">Home</a> / <a href="#services">Services</a> / <span>Training</span></nav><div class="eyebrow">Training</div><h1>MikroTik and Ubiquiti training</h1><p class="lead">Hands-on certification courses with certified trainers in Harare.</p><div class="cta-row"><a class="btn red" href="#mikrotik">MikroTik courses</a><a class="btn ghost" href="#ubiquiti">Ubiquiti courses</a></div></div></section>
+
+<section class="panel tr-photo"><img src="img/training-class.webp" alt="Students at laptops in a training class" loading="lazy" decoding="async"></section>
+
+<section class="panel" id="mikrotik"><div class="in-w tr-sec"><h2 class="h-logo"><img src="img/mikrotik.png" alt="" width="52" height="52">MikroTik training and pricing</h2><div class="tc-grid two"><article class="tcourse rv"><div class="tc-top"><span class="tc-l"><img class="clogo" src="img/mikrotik.png" alt="MikroTik logo" width="40" height="40"><span class="code">MTCNA</span></span><span class="dur">3 days</span></div><h3>MikroTik MTCNA training</h3><div class="pr">$250</div>
+<h4>Outcomes</h4><p>By the end of this training session, the student will be familiar with RouterOS software and RouterBOARD products and be able to connect the client to the Internet.</p><p>Trainee will also be able to configure, manage, and do basic troubleshooting of a MikroTik router and provide basic services to clients.</p>
+<h4>Target audience</h4><p>Network engineers and technicians wanting to deploy and support:</p><ul class="tl-list"><li>Corporate networks</li><li>Client CPEs (WISPs and ISPs)</li></ul>
+<h4>Course prerequisites</h4><p>The student must have a good understanding of TCP/IP and Subnetting.</p>
+<h4>Training requirements</h4><ul class="tl-list"><li>Laptop</li><li>RB with 5 interfaces (RB951, 952, Hap AC 2 etc)</li><li>3 LAN cables</li><li>1 x 4 phase power adapter</li></ul>
+<div class="sched"><b>Next class:</b> <em>To be confirmed</em></div><a class="btn red" href="#contact">Apply now</a></article><article class="tcourse rv"><div class="tc-top"><span class="tc-l"><img class="clogo" src="img/mikrotik.png" alt="MikroTik logo" width="40" height="40"><span class="code">MTCRE</span></span><span class="dur">3 days</span></div><h3>MikroTik MTCRE training</h3><div class="pr">$300</div>
+<h4>Outcomes</h4><p>By the end of this training session, the student will be able to plan, implement and debug MikroTik RouterOS network configurations.</p>
+<h4>Target audience</h4><p>Network engineers and technicians wanting to deploy and support static and/or dynamic routed networks.</p>
+<h4>Course prerequisites</h4><p>MTCNA certificate.</p>
+<h4>Training requirements</h4><ul class="tl-list"><li>Laptop</li><li>RB with 2 WLAN interfaces (RB952, Hap AC 2 etc)</li><li>3 LAN cables</li><li>1 x 4 phase power adapter</li></ul>
+<div class="sched"><b>Next class:</b> <em>To be confirmed</em></div><a class="btn red" href="#contact">Apply now</a></article></div></div></section>
+
+<section class="panel"><div class="in-w tr-sec"><h2>Training benefits</h2>
+<p class="tr-lead">A multi-disciplinary look into MikroTik RouterOS with hands-on lab sessions to become familiar with a large number of the features in this rich and flexible routing software.</p>
+<div class="info-grid">
+<div class="info rv"><h3>Course summary</h3><p>The course will cover:</p><ul class="tl-list"><li>Operating system administration</li><li>Firewall and NAT</li><li>Queuing and monitoring</li><li>Foundations in network management, MikroTik wireless, bridging, routing and IP tunnels</li></ul><p class="nt">For full details on course content, refer to the official MTCNA outline.</p></div>
+<div class="info rv" style="--d:.06s"><h3>What will you need?</h3><p>Each attendee will need to have:</p><ul class="tl-list"><li>Good knowledge of TCP/IP and networking</li><li>Time already spent getting to know MikroTik's Winbox interface</li><li>A laptop with Microsoft XP/Vista/7/8 installed</li><li>1x serial cable (useful but not mandatory)</li><li>2x Ethernet cables (minimum 1m)</li><li>1x MikroTik RB951, Hap AC 2 or RB952</li></ul></div>
+<div class="info rv" style="--d:.12s"><h3>What will you get?</h3><p>The price includes:</p><ul class="tl-list"><li>All training materials</li><li>MTCNA certificate after passing the online exam</li><li>Lunch and refreshments</li></ul><p class="nt">Accommodation is not included in the cost. Please fill in your dietary and access requirements when submitting your order. To change them afterwards, email training@geenet.co.zw.</p></div>
+<div class="info rv" style="--d:.18s"><h3>What benefits do I get?</h3><p>Holding a MikroTik certification brings professional credibility, increased earning power and greater job satisfaction. By the end of the training, the student will be familiar with RouterOS software and RouterBOARD products and be able to connect the client to the Internet.</p></div>
+</div></div></section>
+
+<section class="panel"><div class="in-w tr-sec"><div class="trainer rv"><div class="ava pic"><img src="img/david.webp" alt="David Gumbo"></div><div><div class="eyebrow">Your trainer</div><h3>David Gumbo</h3><p>A highly experienced telecommunications engineer and consultant from GeeNet, based in Zimbabwe, and a certified trainer for MikroTik. David has a broad range of theoretical and practical experience in wireless systems and network architecture, including:</p><ul class="tl-list"><li>Designing and deploying hotspot networks</li><li>Designing and deploying ISP- and application-specific wireless networks in Southern Africa</li><li>9 years in the telecommunications and networking industry</li><li>Involvement in the design and deployment of the Econet and LTZ WiFi offloads</li></ul></div></div></div></section>
+
+<section class="panel" id="ubiquiti"><div class="in-w tr-sec"><h2 class="h-logo"><img src="img/ubiquiti.png" alt="" width="52" height="52">Ubiquiti trainings</h2><div class="tc-grid three"><article class="tcourse rv"><div class="tc-top"><span class="tc-l"><img class="clogo" src="img/ubiquiti.png" alt="Ubiquiti logo" width="40" height="40"><span class="code">UBWS</span></span><span class="dur">1 day</span></div><h3>Ubiquiti Broadband Wireless Specialist</h3><div class="pr">$170</div><p>A one-day, in-class airMAX/airFiber training course, designed for applied learning and entry-level certification. Be introduced to Ubiquiti's powerful wireless products, learn how to make wireless links, and get hands-on practice with airMAX-ac equipment in an instructor-led classroom.</p><p class="nt"><b>Note:</b> Bookings are only confirmed upon receipt of payment.</p><div class="sched"><b>Next class:</b> <em>To be confirmed</em></div><a class="btn red" href="#contact">Apply now</a></article><article class="tcourse rv"><div class="tc-top"><span class="tc-l"><img class="clogo" src="img/ubiquiti.png" alt="Ubiquiti logo" width="40" height="40"><span class="code">UBWA</span></span><span class="dur">2 days</span></div><h3>Ubiquiti Broadband Wireless Admin</h3><div class="pr">$260</div><p>A two-day, in-class training course that focuses on the most important outdoor wireless networking concepts. The course, recently re-designed by Ubiquiti, features new course materials and lab activities using airMAX-ac equipment. Special attention is given to how to design, build, and manage a successful wireless ISP.</p><p class="nt"><b>Note:</b> Bookings are only confirmed upon receipt of payment.</p><div class="sched"><b>Next class:</b> <em>To be confirmed</em></div><a class="btn red" href="#contact">Apply now</a></article><article class="tcourse rv"><div class="tc-top"><span class="tc-l"><img class="clogo" src="img/ubiquiti.png" alt="Ubiquiti logo" width="40" height="40"><span class="code">UEWA</span></span><span class="dur">2 days</span></div><h3>Ubiquiti Enterprise Wireless Admin</h3><div class="pr">$260</div><p>The UniFi Wireless Admin course is a two-day, in-class training that teaches the most important technical concepts in UniFi wireless networks, with a strong focus on RF characteristics and deployment strategies. Learn how to properly install UniFi wireless APs and optimise configurations for best performance. Each student gets a UniFi AP to work with in class and the chance to write the official UEWA exam and get certified.</p><p class="nt"><b>Note:</b> Bookings are only confirmed upon receipt of payment.</p><div class="sched"><b>Next class:</b> <em>To be confirmed</em></div><a class="btn red" href="#contact">Apply now</a></article></div></div></section>
+
+<section class="panel important"><div class="in-w"><p><b>Important note:</b> If the minimum number of attendees per class is not met, the training may have to be rescheduled.</p><p class="quote">We think that making industry-specific knowledge available is crucial to a brighter future.</p></div></section>
+
+<section class="panel dark cta"><div class="in-w"><h2>Book your seat</h2><p>Tell us which course you want and we will confirm the next class.</p><div class="cta-row"><a class="btn red" href="#contact">Apply now</a><a class="btn ghostl" href="#top">Back to home</a></div></div></section>
+</article>
+<article class="svc" data-svc="signin" data-title="Sign in" hidden>
+<section class="panel auth-sec"><div class="in-w auth-wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="#top">Home</a> / <span>Sign in</span></nav>
+<div class="eyebrow">Portal</div><h1>Sign in</h1><p class="lead">Sign in to book training and manage your payments.</p>
+<form class="auth" data-auth="signin" novalidate><div><label for="si-email">Email</label><input id="si-email" name="si-email" type="email" autocomplete="email" placeholder="Email"></div><div><label for="si-pw">Password</label><input id="si-pw" name="si-pw" type="password" autocomplete="current-password" placeholder="Password"></div><a class="auth-link" href="#reset">Reset password</a><button class="btn red" type="submit">Log in</button><div class="status" role="status" aria-live="polite"></div></form>
+<p class="auth-alt">Don't have an account? <a class="inl" href="#signup">Sign up</a></p>
+<p class="auth-note">Preview only. The GeeNet portal is not connected yet, so nothing you type here is sent or saved.</p>
+</div></section>
+</article>
+<article class="svc" data-svc="signup" data-title="Sign up" hidden>
+<section class="panel auth-sec"><div class="in-w auth-wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="#top">Home</a> / <span>Sign up</span></nav>
+<div class="eyebrow">Portal</div><h1>Create an account</h1><p class="lead">Register to book training and pay online.</p>
+<form class="auth" data-auth="signup" novalidate><div><label for="su-email">Your email</label><input id="su-email" name="su-email" type="email" autocomplete="email"></div><div><label for="su-name">Your name</label><input id="su-name" name="su-name" type="text" autocomplete="name" placeholder="e.g. John Doe"></div><div><label for="su-pw">Password</label><input id="su-pw" name="su-pw" type="password" autocomplete="new-password"></div><div><label for="su-pw2">Confirm password</label><input id="su-pw2" name="su-pw2" type="password" autocomplete="new-password"></div><button class="btn red" type="submit">Sign up</button><div class="status" role="status" aria-live="polite"></div></form>
+<p class="auth-alt">Already have an account? <a class="inl" href="#signin">Sign in</a></p>
+<p class="auth-note">Preview only. The GeeNet portal is not connected yet, so nothing you type here is sent or saved.</p>
+</div></section>
+</article>
+<article class="svc" data-svc="reset" data-title="Reset password" hidden>
+<section class="panel auth-sec"><div class="in-w auth-wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="#top">Home</a> / <span>Reset password</span></nav>
+<div class="eyebrow">Portal</div><h1>Reset your password</h1><p class="lead">Enter your email and we will send you a link to choose a new password.</p>
+<form class="auth" data-auth="reset" novalidate><div><label for="rs-email">Email</label><input id="rs-email" name="rs-email" type="email" autocomplete="email" placeholder="Email"></div><button class="btn red" type="submit">Send reset link</button><div class="status" role="status" aria-live="polite"></div></form>
+<p class="auth-alt">Remembered it? <a class="inl" href="#signin">Back to sign in</a></p>
+<p class="auth-note">Preview only. The GeeNet portal is not connected yet, so nothing you type here is sent or saved.</p>
+</div></section>
+</article>
+</div>
+</main>
+
+<footer>
+  <div class="in-w">
+    <div class="foot">
+      <div><div class="logo"><span>Gee<b>Net</b></span></div><small>Connecting solutions, empowering businesses.</small></div>
+      <nav aria-label="Footer">
+        <div><strong>Services</strong><a href="#training">Training</a><a href="#odoo-erp">Odoo ERP</a><a href="#yotracker">Yotracker</a><a href="#iot-solutions">IoT solutions</a><a href="#isp-services">ISP services</a><a href="#system-integration">System integration</a></div>
+        <div><strong>Company</strong><a href="#about">About us</a><a href="#process">How we work</a><a href="#contact">Contact</a><a href="#signin">Sign in</a></div>
+        <div><strong>Built by</strong><a href="https://zvikolabz.dev" target="_blank" rel="noopener">zvikolabz.dev</a></div>
+      </nav>
+    </div>
+    <div class="copy">GeeNet (Pvt) Ltd, 183 A1 Highway, Avondale, Harare. Redesign preview with a placeholder logo.</div>
+  </div>
+</footer>
+
+
+<button class="chat-fab" id="chatFab" type="button" aria-label="Chat with us" aria-expanded="false" aria-controls="chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg></button>
+<div class="chat" id="chat" role="dialog" aria-label="Chat with GeeNet" hidden>
+  <div class="chat-h"><div class="dot" aria-hidden="true">G</div><div><strong>Chat with us</strong><small>GeeNet (Pvt) Ltd</small></div><button class="chat-x" id="chatX" type="button" aria-label="Close chat">&times;</button></div>
+  <div class="chat-log" id="chatLog" role="log" aria-live="polite"></div>
+  <form class="chat-f" id="chatF" autocomplete="off"><input id="chatIn" type="text" placeholder="Say something..." aria-label="Type your message"><button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l14-7-5 14-2.5-5.5z"/></svg></button></form>
+</div>
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function(s,c){return (c||document).querySelector(s)};
+  var $$ = function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+  var clamp = function(v,a,b){return Math.max(a,Math.min(b,v))};
+
+  /* reveal on scroll */
+  var rv = $$('.rv');
+  if('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    rv.forEach(function(el){io.observe(el)});
+  } else { rv.forEach(function(el){el.classList.add('in')}); }
+
+  /* hero network */
+  var cv = $('#net'), ctx = cv.getContext('2d'), W=0,H=0,dpr=1,nodes=[],mx=-999,my=-999,heroOn=true,t=0;
+  function size(){
+    var r=cv.getBoundingClientRect(); dpr=Math.min(window.devicePixelRatio||1,2);
+    W=r.width; H=r.height; cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    var n=Math.round(clamp(W*H/15000,22,78));
+    nodes=[]; for(var i=0;i<n;i++){nodes.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28,hub:i%10===0});}
+    draw(0);
+  }
+  function draw(dt){
+    ctx.clearRect(0,0,W,H); t+=dt;
+    var i,j,a,b,d,L=150;
+    for(i=0;i<nodes.length;i++){
+      a=nodes[i];
+      if(!reduce && dt){
+        var dx=a.x-mx, dy=a.y-my, dd=Math.sqrt(dx*dx+dy*dy);
+        if(dd<130){ a.x+=dx/dd*1.1; a.y+=dy/dd*1.1; }
+        a.x+=a.vx*dt*.06; a.y+=a.vy*dt*.06;
+        if(a.x<-10)a.x=W+10; if(a.x>W+10)a.x=-10; if(a.y<-10)a.y=H+10; if(a.y>H+10)a.y=-10;
+      }
+    }
+    for(i=0;i<nodes.length;i++){
+      a=nodes[i];
+      for(j=i+1;j<nodes.length;j++){
+        b=nodes[j]; d=Math.hypot(a.x-b.x,a.y-b.y);
+        if(d<L){ ctx.strokeStyle='rgba(170,195,255,'+((1-d/L)*.38)+')'; ctx.lineWidth=1.2; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke(); }
+      }
+      d=Math.hypot(a.x-mx,a.y-my);
+      if(d<190){ ctx.strokeStyle='rgba(255,74,96,'+((1-d/190)*.7)+')'; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(mx,my); ctx.stroke(); }
+    }
+    for(i=0;i<nodes.length;i++){
+      a=nodes[i];
+      if(a.hub){
+        var pr=(Math.sin(t/500+i)*.5+.5);
+        ctx.fillStyle='rgba(255,74,96,'+(.18+pr*.2)+')'; ctx.beginPath(); ctx.arc(a.x,a.y,8+pr*8,0,6.2832); ctx.fill();
+        ctx.fillStyle='#FF4A60'; ctx.beginPath(); ctx.arc(a.x,a.y,3.6,0,6.2832); ctx.fill();
+      } else { ctx.fillStyle='rgba(200,220,255,.75)'; ctx.beginPath(); ctx.arc(a.x,a.y,2,0,6.2832); ctx.fill(); }
+    }
+  }
+  var last=0;
+  function loop(ts){ var dt=Math.min(40,ts-last||16); last=ts; if(heroOn) draw(dt); requestAnimationFrame(loop); }
+  size(); window.addEventListener('resize',size);
+  if(!reduce){
+    var hero=$('.hero');
+    hero.addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect(); mx=e.clientX-r.left; my=e.clientY-r.top;});
+    hero.addEventListener('pointerleave',function(){mx=-999;my=-999;});
+    if('IntersectionObserver' in window){ new IntersectionObserver(function(es){heroOn=es[0].isIntersecting;}).observe(hero); }
+    requestAnimationFrame(loop);
+  }
+
+  /* scroll-linked motion */
+  var pbar=$('#pbar'), tl=$('#tl'), tlfill=$('#tlfill'), sts=$$('.st'), word=$('#bigword'), stbg=$('#stbg'), stmt=$('.stmt'), cards=$$('.tcard'), ticking=false;
+  function update(){
+    ticking=false;
+    var vh=window.innerHeight, doc=document.documentElement;
+    pbar.style.transform='scaleX('+clamp(window.scrollY/Math.max(1,doc.scrollHeight-vh),0,1)+')';
+    var r=tl.getBoundingClientRect();
+    var p = reduce ? 1 : clamp((vh*.78 - r.top)/(r.height*.62),0,1);
+    tlfill.style.setProperty('--p',p);
+    sts.forEach(function(s,i){ s.classList.toggle('on', p >= i/(sts.length-1) - .001 && p>0); });
+    var wr=word.getBoundingClientRect();
+    word.style.setProperty('--wp', reduce?1:clamp((vh*.85 - wr.top)/(vh*.55),0,1));
+    if(!reduce){
+      cards.forEach(function(c){
+        if(innerWidth<=980){c.style.transform='';return;}
+        var cr=c.getBoundingClientRect(), sp=parseFloat(c.getAttribute('data-speed'))||0;
+        var off=(cr.top+cr.height/2 - vh/2);
+        c.style.transform='translateY('+(-(off*sp)).toFixed(1)+'px)';
+      });
+      var sr=stmt.getBoundingClientRect();
+      stbg.style.setProperty('--sp', clamp((vh - sr.top)/(vh+sr.height),0,1));
+    }
+  }
+  function req(){ if(!ticking){ticking=true; requestAnimationFrame(update);} }
+  window.addEventListener('scroll',req,{passive:true}); window.addEventListener('resize',req); update();
+
+  /* training scroller */
+  var track=$('#track'); if(track){
+  function step(dir){ var c=$('.course',track); track.scrollBy({left:dir*((c?c.offsetWidth:300)+16),behavior:reduce?'auto':'smooth'}); }
+  $('#prev').addEventListener('click',function(){step(-1)});
+  $('#next').addEventListener('click',function(){step(1)});
+  track.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'){e.preventDefault();step(1);} if(e.key==='ArrowLeft'){e.preventDefault();step(-1);} });
+  }
+
+  /* hero typing effect */
+  (function(){
+    var h1=$('.hero h1'); if(!h1||reduce) return;
+    var hero0=h1.closest('.hero'), played=false;
+    try{ played=sessionStorage.getItem('gnHeroPlayed')==='1'; }catch(e){}
+    if(played){ hero0.classList.add('seen'); return; }
+    try{ sessionStorage.setItem('gnHeroPlayed','1'); }catch(e){}
+    var chars=[];
+    function wrap(node){
+      Array.prototype.slice.call(node.childNodes).forEach(function(n){
+        if(n.nodeType===3){
+          if(!n.textContent.trim()) return;
+          var f=document.createDocumentFragment();
+          n.textContent.split('').forEach(function(c){ var s=document.createElement('span'); s.className='ch'; s.textContent=c; f.appendChild(s); chars.push(s); });
+          node.replaceChild(f,n);
+        } else if(n.nodeType===1){ wrap(n); }
+      });
+    }
+    wrap(h1);
+    h1.classList.add('typing');
+    var k=0;
+    var hero=h1.closest('.hero');
+    function finish(){ chars.forEach(function(c){ c.classList.add('on'); }); k=chars.length; hero.classList.add('seen'); }
+    function tick(){
+      if(k>=chars.length) return;
+      var c=chars[k++]; c.classList.add('on');
+      setTimeout(tick, c.textContent===' ' ? 40 : 55+Math.random()*40);
+    }
+    setTimeout(tick,500);
+    /* leaving the home view and coming back: show everything at once */
+    window.addEventListener('hashchange',finish);
+    setTimeout(function(){ hero.classList.add('seen'); },4200);
+  })();
+
+  /* chatbot */
+  (function(){
+    var fab=$('#chatFab'), box=$('#chat'), log=$('#chatLog'), form=$('#chatF'), inp=$('#chatIn'), started=false, topic='';
+    var S={
+      'training':{label:'Training',page:'#training',text:'We run MikroTik courses (MTCNA $250, MTCRE $300) and Ubiquiti courses (Broadband Wireless Specialist $170, Broadband Wireless Admin $260, Enterprise Wireless Admin $260). Ask us for the next class date.'},
+      'odoo erp':{label:'Odoo ERP',page:'#odoo-erp',text:'GeeNet is an Odoo partner. We set up Odoo for your business, including ZIMRA integration to fiscalise your receipts.'},
+      'yotracker':{label:'Yotracker',page:'#yotracker',text:'Yotracker is our easy to use tracking system, with YoMonth, YoQuarter and YoAnnual subscriptions. It includes location track and trace, geofencing and anti-theft, remote monitoring, engine blocking and 24/7 support.'},
+      'iot solutions':{label:'IoT solutions',page:'#iot-solutions',text:'We build IoT platforms for agriculture and mining (geotagging, farm records, crop tracking) and fleet management (vehicle location, driver behaviour, crash detection, anti-theft).'},
+      'isp services':{label:'ISP services',page:'#isp-services',text:'We connect offices with software-defined WAN and secure VPN (IPsec, L2TP, PPTP), with policy-based routing and network segmentation.'},
+      'system integration':{label:'System integration',page:'#system-integration',text:'We plan and build networks, microwave and radio links, email hosting, GSM boosters and WiFi, plus web development, databases and API integration.'}
+    };
+    var keys={'train':'training','mikrotik':'training','ubiquiti':'training','course':'training','odoo':'odoo erp','erp':'odoo erp','zimra':'odoo erp','fiscal':'odoo erp','track':'yotracker','fleet':'yotracker','vehicle':'yotracker','iot':'iot solutions','farm':'iot solutions','mining':'iot solutions','isp':'isp services','vpn':'isp services','internet':'isp services','wan':'isp services','network':'system integration','radio':'system integration','wifi':'system integration','web':'system integration','integration':'system integration','email':'system integration'};
+    function scroll(){ log.scrollTop=log.scrollHeight; }
+    function add(text,cls,html){ var d=document.createElement('div'); d.className='msg '+cls; if(html) d.innerHTML=text; else d.textContent=text; log.appendChild(d); scroll(); return d; }
+    function bot(text,html,cb,delay){
+      var t=document.createElement('div'); t.className='msg bot'; t.innerHTML='<span class="typing-d" aria-hidden="true"><i></i><i></i><i></i></span>'; log.appendChild(t); scroll();
+      setTimeout(function(){ if(html) t.innerHTML=text; else t.textContent=text; scroll(); if(cb) cb(); }, reduce?0:(delay||550));
+    }
+    function chips(list){
+      var w=document.createElement('div'); w.className='chips';
+      list.forEach(function(c){ var b=document.createElement('button'); b.type='button'; b.textContent=c[0]; b.addEventListener('click',function(){ w.remove(); add(c[0],'me'); c[1](); }); w.appendChild(b); });
+      log.appendChild(w); scroll();
+    }
+    function menu(){ chips(Object.keys(S).map(function(k){ return [S[k].label,function(){ about(k); }]; }).concat([[ 'Talk to someone',function(){ lead(''); }]])); }
+    function about(k){
+      topic=S[k].label;
+      bot(S[k].text,false,function(){
+        bot('Open the <a href="'+S[k].page+'">'+S[k].label+' page</a> for details.',true,function(){
+          chips([['Request a quote',function(){ lead(S[k].label); }],['Other services',function(){ bot('What else are you looking for?',false,menu,350); }]]);
+        },350);
+      });
+    }
+    function lead(t){
+      bot('Please leave your details and our team will contact you.',false,function(){
+        var f=document.createElement('form'); f.className='lead';
+        f.innerHTML='<label for="lcN" class="vh">Your name</label><input id="lcN" placeholder="Your name" autocomplete="name"><label for="lcC" class="vh">Phone or email</label><input id="lcC" placeholder="Phone or email" autocomplete="off"><label for="lcM" class="vh">Message</label><textarea id="lcM" rows="2" placeholder="What do you need?"></textarea><div class="err" role="alert"></div><button class="btn red" type="submit">Send details</button>';
+        if(t) f.querySelector('#lcM').value='I am interested in '+t+'.';
+        f.addEventListener('submit',function(e){
+          e.preventDefault();
+          var n=f.querySelector('#lcN').value.trim(), c=f.querySelector('#lcC').value.trim(), er=f.querySelector('.err');
+          if(!n||!c){ er.textContent='Please add your name and a phone number or email.'; return; }
+          f.remove(); add('Name: '+n+' | Contact: '+c,'me');
+          bot('Thanks, '+n+'. This preview chat does not send messages yet. For now, call +263 (77) 7589 119 or email info@geenet.co.zw.',false);
+        });
+        log.appendChild(f); scroll(); f.querySelector('#lcN').focus();
+      },350);
+    }
+    function start(){
+      if(started) return; started=true;
+      bot('Welcome to GeeNet (Pvt) Ltd!',false,function(){ bot('What are you looking for?',false,menu,450); },400);
+    }
+    function open(o){ box.hidden=!o; fab.setAttribute('aria-expanded',o?'true':'false'); if(o){ start(); setTimeout(function(){inp.focus();},50); } }
+    fab.addEventListener('click',function(){ open(box.hidden); });
+    $('#chatX').addEventListener('click',function(){ open(false); fab.focus(); });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!box.hidden){ open(false); fab.focus(); } });
+    form.addEventListener('submit',function(e){
+      e.preventDefault(); var v=inp.value.trim(); if(!v) return; inp.value=''; add(v,'me');
+      var low=v.toLowerCase(), hit=null;
+      for(var k in S){ if(low.indexOf(k)>-1) hit=k; }
+      if(!hit){ for(var w in keys){ if(low.indexOf(w)>-1){ hit=keys[w]; break; } } }
+      if(/hours|open|close|time/.test(low)&&!hit){
+        bot('We are open Monday to Friday, 8am to 5pm, and Saturday, 8am to 12pm.',false,function(){ chips([['Leave my details',function(){ lead(''); }]]); });
+      } else if(/phone|call|number|address|where|contact|email/.test(low)&&!hit){
+        bot('You can call +263 (8612) 589 119 or +263 (77) 7589 119, email info@geenet.co.zw, or visit us at 183 A1 Highway (2nd Street Ext.), Avondale, Harare.',false,function(){ chips([['Leave my details',function(){ lead(''); }]]); });
+      } else if(hit){ about(hit); }
+      else { lead(''); }
+    });
+  })();
+
+  /* routing: service pages by hash */
+  var homeV=$('#view-home'), svcV=$('#view-svc'), arts=$$('.svc'), names=arts.map(function(a){return a.getAttribute('data-svc')});
+  var dds=$$('.dd'), mb=$('#mb'), mnav=$('#mnav'), baseTitle=document.title;
+  function closeMenus(){ dds.forEach(function(d){ d.classList.remove('open'); $('.ddb',d).setAttribute('aria-expanded','false'); }); mnav.hidden=true; mb.setAttribute('aria-expanded','false'); }
+  dds.forEach(function(d){ var b=$('.ddb',d); b.addEventListener('click',function(e){ e.stopPropagation(); var o=!d.classList.contains('open'); closeMenus(); if(o){ d.classList.add('open'); b.setAttribute('aria-expanded','true'); } }); });
+  mb.addEventListener('click',function(e){ e.stopPropagation(); var o=mnav.hidden; closeMenus(); if(o){mnav.hidden=false; mb.setAttribute('aria-expanded','true');} });
+  document.addEventListener('click',function(e){ if(!e.target.closest('.dd') && !e.target.closest('.mnav') && !e.target.closest('.menu-btn')) closeMenus(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ closeMenus(); } });
+  $$('.ddm a, .mnav a').forEach(function(a){ a.addEventListener('click',closeMenus); });
+  function route(first){
+    var h=decodeURIComponent((location.hash||'').slice(1)), i=names.indexOf(h), inner=null;
+    if(i<0&&h){ var t=document.getElementById(h), ow=t&&t.closest('.svc'); if(ow){ inner=t; h=ow.getAttribute('data-svc'); i=names.indexOf(h); } }
+    $$('.ddm a, .mnav a').forEach(function(a){ if(a.getAttribute('href')==='#'+h) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+    if(i>-1){
+      homeV.hidden=true; svcV.hidden=false;
+      arts.forEach(function(a){ a.hidden = a.getAttribute('data-svc')!==h; });
+      document.title=arts[i].getAttribute('data-title')+' | GeeNet';
+      if(inner){ requestAnimationFrame(function(){ inner.scrollIntoView(); }); } else { window.scrollTo(0,0); }
+    } else {
+      var was=!svcV.hidden;
+      svcV.hidden=true; homeV.hidden=false; document.title=baseTitle;
+      var el=h&&h!=='top'?document.getElementById(h):null;
+      if(el){ requestAnimationFrame(function(){ el.scrollIntoView(); }); }
+      else if(was||!first){ window.scrollTo(0,0); }
+    }
+    req();
+  }
+  window.addEventListener('hashchange',function(){route(false)});
+  route(true);
+
+  /* portal forms (preview only) */
+  $$('form.auth').forEach(function(fm){
+    fm.addEventListener('submit',function(e){
+      e.preventDefault();
+      var s=$('.status',fm), k=fm.getAttribute('data-auth'), ins=$$('input',fm), bad=null;
+      ins.forEach(function(i){ if(!bad&&!i.value.trim()) bad=i; });
+      s.className='status';
+      if(bad){ s.className='status err'; s.textContent='Please fill in every field.'; bad.focus(); return; }
+      if(k==='signup'){ var p=$$('input[type=password]',fm); if(p[0].value!==p[1].value){ s.className='status err'; s.textContent='The passwords do not match.'; p[1].focus(); return; } }
+      s.textContent='Preview only: the GeeNet portal is not connected yet, so nothing was sent.';
+      ins.forEach(function(i){ if(i.type==='password') i.value=''; });
+    });
+  });
+
+  /* quote form (preview only) */
+  var f=$('#qf'), st=$('#st');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=f.name.value.trim(), email=f.email.value.trim(), phone=f.phone.value.trim();
+    st.className='status';
+    if(!name){ st.className='status err'; st.textContent='Please enter your name.'; f.name.focus(); return; }
+    if(!email){ st.className='status err'; st.textContent='Please enter your email so we can reply.'; f.email.focus(); return; }
+    if(!f.company.value.trim()){ st.className='status err'; st.textContent='Please enter your company.'; f.company.focus(); return; }
+    if(!f.message.value.trim()){ st.className='status err'; st.textContent='Please enter your question.'; f.message.focus(); return; }
+    st.textContent='Thanks, '+name+'. This preview does not send messages yet. For now, call +263 (77) 7589 119 or email info@geenet.co.zw.';
+  });
+})();
+
+/* site-wide particle network */
+(function(){
+  var cv=document.getElementById('gnet'); if(!cv) return;
+  var ctx=cv.getContext('2d'), W=0,H=0,dpr=1,nodes=[],mx=-999,my=-999,run=true,last=0;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){
+    dpr=Math.min(window.devicePixelRatio||1,2); W=innerWidth; H=innerHeight;
+    cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    var n=Math.round(Math.min(90,Math.max(28,W*H/14000)));
+    nodes=[]; for(var i=0;i<n;i++) nodes.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28,hub:Math.random()<.12});
+  }
+  function frame(t){
+    if(!run) return;
+    var dt=Math.min(40,t-last||16); last=t; var k=dt/16;
+    ctx.clearRect(0,0,W,H);
+    var L=Math.min(170,Math.max(110,W/8));
+    for(var i=0;i<nodes.length;i++){
+      var a=nodes[i];
+      if(!reduce){ a.x+=a.vx*k; a.y+=a.vy*k; if(a.x<-20)a.x=W+20; if(a.x>W+20)a.x=-20; if(a.y<-20)a.y=H+20; if(a.y>H+20)a.y=-20; }
+      for(var j=i+1;j<nodes.length;j++){
+        var b=nodes[j], dx=a.x-b.x, dy=a.y-b.y, d=dx*dx+dy*dy;
+        if(d<L*L){ var al=(1-Math.sqrt(d)/L)*.85; ctx.strokeStyle='rgba(40,72,150,'+al.toFixed(3)+')'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke(); }
+      }
+      var mdx=a.x-mx, mdy=a.y-my, md=mdx*mdx+mdy*mdy;
+      if(md<190*190){ var ma=(1-Math.sqrt(md)/190)*.5; ctx.strokeStyle='rgba(200,16,46,'+ma.toFixed(3)+')'; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(mx,my); ctx.stroke(); }
+      ctx.fillStyle=a.hub?'rgba(200,16,46,.75)':'rgba(52,86,160,.7)';
+      ctx.beginPath(); ctx.arc(a.x,a.y,a.hub?4:2.4,0,6.283); ctx.fill();
+    }
+    if(!reduce) requestAnimationFrame(frame);
+  }
+  size(); requestAnimationFrame(frame);
+  var rt; addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(function(){ size(); if(reduce) requestAnimationFrame(frame); },150); });
+  addEventListener('pointermove',function(e){ mx=e.clientX; my=e.clientY; },{passive:true});
+  addEventListener('pointerleave',function(){ mx=my=-999; });
+  document.addEventListener('visibilitychange',function(){ run=!document.hidden; if(run&&!reduce){ last=0; requestAnimationFrame(frame); } });
+})();
+</script>
+</body>
+</html>
